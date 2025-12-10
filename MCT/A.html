@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCT Department - Daffodil International University</title>
+    <!-- Font Awesome Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           ১. আপনার দেওয়া অরিজিনাল CSS (অপরিবর্তিত)
+           ========================================= */
+        :root {
+          --primary-color: #0056b3; /* DIU Blue */
+          --secondary-color: #ff6b35; /* MCT Creative Orange */
+          --text-dark: #333333;
+          --text-light: #666666;
+          --bg-light: #f4f7f6;
+          --white: #ffffff;
+          --border-radius: 8px;
+          --transition: 0.3s ease;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+          line-height: 1.6;
+          color: var(--text-dark);
+        }
+
+        /* --- Utilities --- */
+        .container {
+          width: 90%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 15px;
+        }
+
+        .section {
+          padding: 60px 0;
+        }
+
+        .bg-light {
+          background-color: var(--bg-light);
+        }
+
+        .section-title {
+          text-align: center;
+          font-size: 2.5rem;
+          margin-bottom: 40px;
+          color: var(--primary-color);
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+          text-align: center;
+          margin-top: -30px;
+          margin-bottom: 40px;
+          color: var(--text-light);
+        }
+
+        .btn {
+          display: inline-block;
+          padding: 12px 30px;
+          text-decoration: none;
+          border-radius: var(--border-radius);
+          font-weight: bold;
+          transition: var(--transition);
+          cursor: pointer; /* Added for interaction */
+          border: none;    /* Reset for button tag */
+        }
+
+        .btn-primary {
+          background-color: var(--secondary-color);
+          color: var(--white);
+        }
+
+        .btn-primary:hover {
+          background-color: #e55a2b;
+        }
+
+        .btn-secondary {
+          background-color: transparent;
+          border: 2px solid var(--white);
+          color: var(--white);
+        }
+
+        .btn-secondary:hover {
+          background-color: var(--white);
+          color: var(--primary-color);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+          background-color: var(--white);
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+        }
+
+        .header-content {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          height: 80px;
+        }
+
+        .logo {
+          display: flex;
+          align-items: center;
+          text-align: center;
+          gap: 10px;
+          color: var(--primary-color);
+          text-decoration: none;
+        }
+
+        .logo i {
+          font-size: 2rem;
+        }
+
+        .logo-text h1 {
+          font-size: 1.8rem;
+          line-height: 1;
+        }
+
+        .logo-text span {
+          font-size: 0.8rem;
+          color: var(--text-light);
+        }
+
+        /* Navigation Links */
+        .main-nav ul {
+          list-style: none;
+          display: flex;
+          gap: 20px;
+        }
+
+        .main-nav a {
+          text-decoration: none;
+          color: var(--text-dark);
+          font-weight: 500;
+          transition: var(--transition);
+        }
+
+        .main-nav a:hover {
+          color: var(--secondary-color);
+        }
+
+        /* Mobile Menu Checkbox Hack */
+        .nav-toggle-input {
+          display: none;
+        }
+
+        .nav-toggle-label {
+          display: none;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: var(--primary-color);
+        }
+
+        /* --- Hero Section (Modified slightly for Slider) --- */
+        .hero {
+          height: 80vh;
+          position: relative; /* Added for positioning slides */
+          overflow: hidden;   /* Hide overflowing slides */
+          /* Original background removed to allow slider images */
+          background-color: #000; 
+        }
+
+        .hero h2 {
+          font-size: 3.5rem;
+          margin-bottom: 20px;
+        }
+
+        .highlight {
+          color: var(--secondary-color);
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+          margin-bottom: 30px;
+          max-width: 700px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .hero-btns {
+          display: flex;
+          gap: 15px;
+          justify-content: center;
+        }
+
+        /* --- News Ticker --- */
+        .news-ticker {
+          background-color: var(--primary-color);
+          color: var(--white);
+          display: flex;
+          overflow: hidden;
+          height: 40px;
+          align-items: center;
+        }
+
+        .ticker-title {
+          background-color: #003d80;
+          padding: 0 20px;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          font-weight: bold;
+          z-index: 2;
+        }
+
+        .ticker-wrap {
+          flex-grow: 1;
+          overflow: hidden;
+        }
+
+        .ticker-move {
+          display: inline-block;
+          white-space: nowrap;
+          animation: ticker 20s linear infinite;
+        }
+
+        .ticker-item {
+          display: inline-block;
+          padding: 0 50px;
+        }
+
+        @keyframes ticker {
+          0% {
+            transform: translate3d(100%, 0, 0);
+          }
+          100% {
+            transform: translate3d(-100%, 0, 0);
+          }
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+          margin-bottom: 40px;
+        }
+
+        .about-stats {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+
+        .stat-card {
+          background: var(--white);
+          padding: 20px;
+          text-align: center;
+          border-radius: var(--border-radius);
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+          font-size: 2rem;
+          color: var(--secondary-color);
+          margin-bottom: 10px;
+        }
+
+        .stat-card h4 {
+          font-size: 1.5rem;
+          color: var(--primary-color);
+        }
+
+        /* Table Styles */
+        .table-responsive {
+          overflow-x: auto;
+        }
+
+        .styled-table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 25px 0;
+          font-size: 0.9rem;
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+          background-color: var(--white);
+        }
+
+        .styled-table thead tr {
+          background-color: var(--primary-color);
+          color: var(--white);
+          text-align: left;
+        }
+
+        .styled-table th,
+        .styled-table td {
+          padding: 12px 15px;
+          border-bottom: 1px solid #dddddd;
+        }
+
+        .styled-table tbody tr:nth-of-type(even) {
+          background-color: #f3f3f3;
+        }
+
+        /* --- Cards (Success, News, Faculty) --- */
+        .card-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+        }
+
+        .card {
+          background: var(--white);
+          border-radius: var(--border-radius);
+          overflow: hidden;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          transition: var(--transition);
+        }
+
+        .card:hover {
+          transform: translateY(-5px);
+        }
+
+        .card-header {
+          background: var(--primary-color);
+          color: var(--white);
+          padding: 20px;
+          display: flex;
+          align-items: center;
+          gap: 15px;
+        }
+
+        .icon-large {
+          font-size: 2rem;
+        }
+
+        .card-body {
+          padding: 20px;
+        }
+
+        .testimonial {
+          margin-top: 50px;
+          background: var(--white);
+          padding: 30px;
+          border-left: 5px solid var(--secondary-color);
+          font-style: italic;
+        }
+
+        /* --- Faculty Section --- */
+        /* Note: Grid removed for Slider, updated styles below in 'New Features' */
+        .faculty-card {
+          background: var(--white);
+          border-radius: var(--border-radius);
+          overflow: hidden;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+          text-align: center;
+          min-width: 280px; /* Fixed width for carousel items */
+        }
+
+        .placeholder-img {
+          height: 200px;
+          background-color: #ddd;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #888;
+          font-size: 1.5rem;
+          background-size: cover;
+          background-position: top center;
+        }
+
+        .faculty-info {
+          padding: 20px;
+        }
+
+        .designation {
+          color: var(--secondary-color);
+          font-weight: bold;
+          font-size: 0.9rem;
+          display: block;
+          margin-bottom: 10px;
+        }
+
+        .contact-link {
+          display: block;
+          margin-top: 10px;
+          color: var(--primary-color);
+          font-size: 0.85rem;
+        }
+
+        /* --- Courses Section --- */
+        .curriculum-container {
+          display: flex;
+          flex-direction: column;
+          gap: 30px;
+        }
+
+        .semester-block h3 {
+          margin-bottom: 15px;
+          color: var(--primary-color);
+          border-bottom: 2px solid var(--secondary-color);
+          display: inline-block;
+          padding-bottom: 5px;
+        }
+
+        .course-table {
+          width: 100%;
+          border-collapse: collapse;
+          background: var(--white);
+        }
+
+        .course-table th,
+        .course-table td {
+          border: 1px solid #ddd;
+          padding: 10px;
+          text-align: left;
+        }
+
+        .course-table th {
+          background-color: #eee;
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 15px;
+        }
+
+        .gallery-item {
+          position: relative;
+          overflow: hidden;
+          border-radius: var(--border-radius);
+          cursor: pointer;
+        }
+
+        .placeholder-art {
+          height: 250px;
+          background-color: #333;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          transition: var(--transition);
+          background-size: cover;
+          background-position: center;
+        }
+
+        .gallery-item:hover .placeholder-art {
+          transform: scale(1.1);
+          opacity: 0.7;
+        }
+
+        .gallery-caption {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: rgba(0, 0, 0, 0.7);
+          color: #fff;
+          padding: 10px;
+          transform: translateY(100%);
+          transition: var(--transition);
+          text-align: center;
+        }
+
+        .gallery-item:hover .gallery-caption {
+          transform: translateY(0);
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+
+        .contact-info p {
+          margin-bottom: 15px;
+        }
+
+        .contact-info i {
+          color: var(--secondary-color);
+          width: 25px;
+        }
+
+        /* Updated Map Placeholder Style */
+        .map-placeholder {
+          width: 100%;
+          height: 300px;
+          border-radius: var(--border-radius);
+          overflow: hidden;
+          margin-top: 20px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+          margin-bottom: 20px;
+        }
+
+        .form-group label {
+          display: block;
+          margin-bottom: 5px;
+          font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+          width: 100%;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: var(--border-radius);
+          font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+          outline: none;
+          border-color: var(--primary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+          background-color: var(--text-dark);
+          color: var(--white);
+          padding: 30px 0;
+          margin-top: 40px;
+          text-align: center;
+        }
+
+        .footer-content {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          align-items: center;
+        }
+
+        .social-links a {
+          color: var(--white);
+          margin: 0 10px;
+          font-size: 1.2rem;
+          transition: var(--transition);
+        }
+
+        .social-links a:hover {
+          color: var(--secondary-color);
+        }
+
+        /* =========================================
+           ২. নতুন ফিচারগুলোর জন্য অতিরিক্ত CSS
+           ========================================= */
+
+        /* Hero Slider CSS */
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            color: var(--white);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 86, 179, 0.7), rgba(0, 0, 0, 0.6)); /* Same gradient as your original */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Faculty Carousel CSS */
+        .faculty-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding: 10px 0;
+            width: 100%;
+        }
+        
+        .faculty-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease-in-out;
+            width: max-content; /* Ensure track fits all cards */
+            padding: 0 5px;
+        }
+
+        /* Load More & Hidden Content CSS */
+        .hidden-content {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .load-more-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Mobile Responsiveness for new features */
+        @media (max-width: 768px) {
+          .nav-toggle-label {
+            display: block; /* Show hamburger */
+          }
+
+          .main-nav {
+            display: none; /* Hide menu by default */
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+          }
+
+          .main-nav ul {
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .nav-toggle-input:checked ~ .main-nav {
+            display: block;
+          }
+
+          .about-grid,
+          .contact-wrapper {
+            grid-template-columns: 1fr;
+          }
+
+          .hero h2 {
+            font-size: 2rem;
+          }
+
+          .stat-card {
+            margin-bottom: 10px;
+          }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <div class="logo-text">
+                    <h1>MCT</h1>
+                    <span>Multimedia & Creative Technology</span>
+                </div>
+            </a>
+            
+            <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#success">Success Stories</a></li>
+                    <li><a href="#faculty">Faculty</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- UPDATED: Hero Section with 3 Auto-changing Slides -->
+    <section id="home" class="hero">
+        
+        <!-- Slide 1 -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1920&auto=format&fit=crop');">
+            <div class="hero-overlay">
+                <div class="container hero-content">
+                    <h2>Where <span class="highlight">Idea</span> Meets <span class="highlight">Innovation</span></h2>
+                    <p>The only university in Bangladesh offering a full-fledged B.Sc. in Multimedia & Creative Technology.</p>
+                    <div class="hero-btns">
+                        <a href="#courses" class="btn btn-primary">View Curriculum</a>
+                        <a href="#contact" class="btn btn-secondary">Admission Info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=1920&auto=format&fit=crop');">
+            <div class="hero-overlay">
+                <div class="container hero-content">
+                    <h2>Advanced <span class="highlight">VR & Gaming</span> Labs</h2>
+                    <p>Experience the future with our state-of-the-art Motion Capture and Virtual Reality studios.</p>
+                    <div class="hero-btns">
+                        <a href="#gallery" class="btn btn-primary">Student Works</a>
+                        <a href="#contact" class="btn btn-secondary">Visit Campus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920&auto=format&fit=crop');">
+            <div class="hero-overlay">
+                <div class="container hero-content">
+                    <h2>Career in <span class="highlight">VFX & Animation</span></h2>
+                    <p>Join the industry leaders. Our alumni are working in top studios locally and globally.</p>
+                    <div class="hero-btns">
+                        <a href="#success" class="btn btn-primary">Success Stories</a>
+                        <a href="#contact" class="btn btn-secondary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- News Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-title">Latest Updates:</div>
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                <div class="ticker-item">🏆 MCT Student Nazmul Islam becomes Champion in Pixel to Program Contest (I2I '25).</div>
+                <div class="ticker-item">🤝 MoU Signed with Future Studios Bangladesh for Student Internships.</div>
+                <div class="ticker-item">🎬 Short Film "Boomerang" wins Best Film Award.</div>
+                <div class="ticker-item">📢 Admission Open for Spring 2025 - Apply Now!</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About The Department</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>History & Vision</h3>
+                    <p>Originally known as "Multimedia Technology and Creative Arts," our department was approved by the UGC in 2012. We are a pioneering entity at Daffodil International University (DIU), bridging the gap between artistic creativity and engineering rigor.</p>
+                    <p><strong>Mission:</strong> To produce proactive multimedia professionals capable of dominating the global media industry through expertise in 3D Animation, VFX, Game Development, and Visual Arts.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h4>147</h4>
+                        <p>Credit Hours</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-microchip"></i>
+                        <h4>5+</h4>
+                        <p>High-Tech Labs</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-users"></i>
+                        <h4>100%</h4>
+                        <p>Industry Focused</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lab-facilities">
+                <h3>State-of-the-Art Infrastructure</h3>
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Lab Name</th>
+                                <th>Primary Function</th>
+                                <th>Key Hardware Specs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Game & AR/VR Lab</td>
+                                <td>Virtual Reality, Game Dev</td>
+                                <td>Core i7-13th Gen, <strong>RTX 4060Ti</strong>, 32GB DDR5</td>
+                            </tr>
+                            <tr>
+                                <td>3D Animation Lab</td>
+                                <td>Modeling, Animation</td>
+                                <td>Core i7-12th Gen, <strong>RTX 3060</strong>, 32GB DDR4</td>
+                            </tr>
+                            <tr>
+                                <td>Innovation Lab</td>
+                                <td>R&D, Student Projects</td>
+                                <td>Bonomaya Building Dedicated Research Facility</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="success" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-trophy icon-large"></i>
+                        <h3>Global Awards</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4>"Boomerang" & "A Letter to God"</h4>
+                        <p>Student films have won the <strong>Best Film Award</strong> at the 12th International Children's Film Festival and awards in Hollywood and Norway.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-handshake icon-large"></i>
+                        <h3>Industry Placement</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4>Future Studios Bangladesh</h4>
+                        <p>11 alumni and final-year students are currently employed at Future Studios, working on high-end CGI and 3D projects.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-robot icon-large"></i>
+                        <h3>Innovation Wins</h3>
+                    </div>
+                    <div class="card-body">
+                        <h4>AI & Programming</h4>
+                        <p>Nazmul Islam (Champion, Pixel to Program) and Team "The AI Hunter" (Champion, Animated Film by AI) showcased dominance in I2I '25.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial">
+                <blockquote>
+                    "I am indebted to DIU for its support. The global perspective I gained here helped shape my career as a researcher and academic."
+                </blockquote>
+                <cite>- Nurul Mohammad Zayed, Alumnus</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED: Faculty Section with Carousel & Extra Card -->
+    <section id="faculty" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Faculty</h2>
+            
+            <!-- Slider Wrapper -->
+            <div class="faculty-wrapper">
+                <div class="faculty-track">
+                    <!-- Card 1 -->
+                    <div class="faculty-card">
+                        <div class="faculty-img placeholder-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400');"></div>
+                        <div class="faculty-info">
+                            <h3>Prof. Dr. Md. Fokhray Hossain</h3>
+                            <span class="designation">Dean, FSIT</span>
+                            <p>Leading the Faculty of Science and Information Technology.</p>
+                            <a href="mailto:deanfsit@daffodilvarsity.edu.bd" class="contact-link">Email Dean</a>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="faculty-card">
+                        <div class="faculty-img placeholder-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400');"></div>
+                        <div class="faculty-info">
+                            <h3>Mr. Md. Salah Uddin</h3>
+                            <span class="designation">Head of Department</span>
+                            <p>Assistant Professor. Expert in Multimedia Systems.</p>
+                            <a href="mailto:headmct@daffodilvarsity.edu.bd" class="contact-link">Email Head</a>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="faculty-card">
+                        <div class="faculty-img placeholder-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400');"></div>
+                        <div class="faculty-info">
+                            <h3>Mr. Arif Ahmed</h3>
+                            <span class="designation">Professor of Practice</span>
+                            <p>Director, DIU Astrophysics Center. Specialist in Physics-based Animation.</p>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="faculty-card">
+                        <div class="faculty-img placeholder-img" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400');"></div>
+                        <div class="faculty-info">
+                            <h3>Mr. Kazi Jahid Hasan</h3>
+                            <span class="designation">Assistant Professor</span>
+                            <p>Expert in 3D Modeling and Industrial Design.</p>
+                        </div>
+                    </div>
+                    <!-- Card 5 (Extra Added) -->
+                    <div class="faculty-card">
+                        <div class="faculty-img placeholder-img" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400');"></div>
+                        <div class="faculty-info">
+                            <h3>Ms. Dilara Sultana</h3>
+                            <span class="designation">Lecturer</span>
+                            <p>Specialist in UI/UX Design and Creative Arts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- UPDATED: Courses Section with Load More -->
+    <section id="courses" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Course Curriculum (147 Credits)</h2>
+            <p class="section-subtitle">A blend of Art, Engineering, and Technology</p>
+            
+            <div class="curriculum-container">
+                <div class="semester-block">
+                    <h3>Level 1: Foundations</h3>
+                    <table class="course-table">
+                        <tr><th>Code</th><th>Course Title</th><th>Credits</th></tr>
+                        <tr><td>0212-111</td><td>Fundamentals of Graphic Design</td><td>3</td></tr>
+                        <tr><td>0213-113</td><td>Drawing & Sketching</td><td>3</td></tr>
+                        <tr><td>0611-111</td><td>Computer Fundamentals</td><td>3</td></tr>
+                    </table>
+                </div>
+
+                <div class="semester-block">
+                    <h3>Level 2: Core Development</h3>
+                    <table class="course-table">
+                        <tr><th>Code</th><th>Course Title</th><th>Credits</th></tr>
+                        <tr><td>0211-211</td><td>2D Animation</td><td>3</td></tr>
+                        <tr><td>0613-227</td><td>Web Engineering</td><td>3</td></tr>
+                        <tr><td>0533-221</td><td>Physics-based Animation</td><td>3</td></tr>
+                    </table>
+                </div>
+
+                <div class="semester-block">
+                    <h3>Level 3 & 4: Specialization</h3>
+                    <table class="course-table">
+                        <tr><th>Code</th><th>Course Title</th><th>Credits</th></tr>
+                        <tr><td>0613-411</td><td>Game Analysis & Development</td><td>3</td></tr>
+                        <tr><td>0613-413</td><td>AR/VR Development</td><td>3</td></tr>
+                        <tr><td>0211-411</td><td>Simulation and Modeling</td><td>3</td></tr>
+                    </table>
+                </div>
+
+                <!-- Hidden Content for Load More -->
+                <div id="extraCourses" class="hidden-content">
+                    <div class="semester-block">
+                        <h3>Level 4: Capstone Project</h3>
+                        <table class="course-table">
+                            <tr><th>Code</th><th>Course Title</th><th>Credits</th></tr>
+                            <tr><td>0613-450</td><td>Final Year Project I</td><td>3</td></tr>
+                            <tr><td>0613-451</td><td>VFX Compositing</td><td>3</td></tr>
+                        </table>
+                    </div>
+                    <div class="semester-block">
+                        <h3>Elective Courses</h3>
+                        <table class="course-table">
+                            <tr><th>Code</th><th>Course Title</th><th>Credits</th></tr>
+                            <tr><td>0613-333</td><td>Mobile App Design</td><td>3</td></tr>
+                            <tr><td>0211-334</td><td>Cinematography</td><td>3</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="load-more-btn-container">
+                    <button id="loadMoreBtn" class="btn btn-primary">Load More Courses</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">Best Works Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-thumb placeholder-art" style="background-image: url('https://images.unsplash.com/photo-1616440347437-b1c73416efc2?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">3D Character</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-thumb placeholder-art" style="background-image: url('https://images.unsplash.com/photo-1558655146-d09347e0b7a9?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">Game Env</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-thumb placeholder-art" style="background-image: url('https://images.unsplash.com/photo-1626379953822-baec19c3accd?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">VFX Project</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-thumb placeholder-art" style="background-image: url('https://images.unsplash.com/photo-1550745165-9010d9521d51?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">Concept Art</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-thumb placeholder-art" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">UI Design</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-thumb placeholder-art" style="background-image: url('https://images.unsplash.com/photo-1533577116850-9cc66cad8a9b?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">Stop Motion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">News & Events</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">June 23, 2025</div>
+                    <h4>MoU Signing with Future Studios</h4>
+                    <p>MCT Department solidifies industry linkage with Future Studios Bangladesh, securing internships for 5 students.</p>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">May 25, 2024</div>
+                    <h4>Multimedia AI Hackathon</h4>
+                    <p>830 submissions received! Students showcased AI-driven projects in Image Generation and 3D Modeling.</p>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">Dec 05, 2024</div>
+                    <h4>Future of 3D Seminar</h4>
+                    <p>Keynote by Tanvir M. N. Islam from Keywords Studios Canada discussing how AI is transforming CGI.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED: Contact with Google Map -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Daffodil Smart City (DSC), Birulia, Savar, Dhaka-1216</p>
+                    <p><i class="fa-solid fa-phone"></i> +8801847334970 (MCT Office)</p>
+                    <p><i class="fa-solid fa-envelope"></i> mctoffice@daffodilvarsity.edu.bd</p>
+                    
+                    <div class="map-placeholder">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3648.356262191953!2d90.31758537599026!3d23.876964978584483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c3c0b3c67c59%3A0x6b80155601174955!2sDaffodil%20International%20University%20-%20DIU!5e0!3m2!1sen!2sbd!4v1709228812543!5m2!1sen!2sbd" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="Your Email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="How can we help?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 Department of Multimedia & Creative Technology, Daffodil International University.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // 1. HERO SLIDER LOGIC
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 5000); // Change every 5 seconds
+
+        // 2. FACULTY SLIDER LOGIC (Auto Scroll)
+        const facultyTrack = document.querySelector('.faculty-track');
+        let scrollAmount = 0;
+        const cardWidth = 310; // Card width (280) + gap (30)
+
+        function autoScrollFaculty() {
+            // Calculate maximum scrollable width
+            const maxScroll = facultyTrack.scrollWidth - facultyTrack.parentElement.clientWidth;
+            
+            if (scrollAmount >= maxScroll) {
+                scrollAmount = 0;
+            } else {
+                scrollAmount += cardWidth;
+            }
+            facultyTrack.style.transform = `translateX(-${scrollAmount}px)`;
+        }
+
+        setInterval(autoScrollFaculty, 3000); // Change every 3 seconds
+
+        // 3. LOAD MORE COURSES LOGIC
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const extraCourses = document.getElementById('extraCourses');
+
+        loadMoreBtn.addEventListener('click', () => {
+            if (extraCourses.style.display === "block") {
+                extraCourses.style.display = "none";
+                loadMoreBtn.innerText = "Load More Courses";
+            } else {
+                extraCourses.style.display = "block";
+                loadMoreBtn.innerText = "Show Less";
+            }
+        });
+    </script>
+
+</body>
+</html>
